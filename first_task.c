@@ -56,6 +56,58 @@ BTree *insert(BTree *root, int value) {
     return root;
 }
 
+void TraverseWrite(BTree* root){
+    if(root==NULL) return;
+    TraverseWrite(root->left);
+    printf("%d ",root->value);
+    TraverseWrite(root->right);
+}
+
+void Delete(BTree *root){
+    if(root==NULL) return;
+    Delete(root->left);
+    Delete(root->right);
+    free(root);
+}
+
+int Numberofnodes(BTree *root){
+    if(root==NULL) return 0;
+    int n_l=Numberofnodes(root->left);
+    int n_r=Numberofnodes(root->right);
+    return n_l+n_r+1;
+}
+
+int Sumofnodes(BTree *root){
+    if(root==NULL) return 0;
+    int s_l=Sumofnodes(root->left);
+    int s_r=Sumofnodes(root->right);
+    return s_l+s_r+root->value;
+}
+
+BTree* Search_element(BTree *root, int n){
+    if(root==NULL) return NULL;
+    while(root!=NULL){
+        if(root->value==n) return root;
+        if(n<root->value) root=root->left;
+        else if(n>root->value) root=root->right;
+    }
+}
+
+BTree* Search_neg(BTree *root, int n){
+    if(root==NULL) return NULL;
+    while(root!=NULL){
+        if(root->value==n) return root;
+        if(n>root->value) root=root->left;
+        else if(n<root->value) root=root->right;
+    }
+}
+
+void Negatetree(BTree *root){
+    if(root==NULL) return;
+    Negatetree(root->left);
+    Negatetree(root->right);
+    root->value=(root->value)*(-1);
+}
 
 int main(void) {
     int sample[] = {15, 96, 34, 12, 14, 56, 21, 11, 10, 9, 78, 43, 0};
@@ -66,5 +118,36 @@ int main(void) {
 
     /* Call your functions here! */
 
+    printf("Tree data printed in order: \n");
+    TraverseWrite(root); printf("\n");
+
+    printf("The number of nodes in tree: \n");
+    printf("%d\n",Numberofnodes(root)); 
+
+    printf("The sum of valuses in tree: \n");
+    printf("%d\n",Sumofnodes(root)); 
+
+    //trying to find value 21
+    BTree *p=Search_element(root,21);
+    if(p==NULL)printf("Not found\n");
+    else{
+        printf("Searched value: \n");
+        printf("%d\n",p->value);
+    }
+    
+    Negatetree(root);
+    printf("Values of negated tree: \n");
+    TraverseWrite(root); printf("\n");
+
+    //trying to find value -21
+    BTree *q=Search_neg(root,-21);
+    if(q==NULL)printf("Not found\n");
+    else{
+        printf("Searched value: \n");
+        printf("%d",q->value); printf("\n");
+    }
+
+
+    Delete(root);
     return 0;
 }
